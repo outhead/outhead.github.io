@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Егор Шугаев — Руководитель продуктового дизайна</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alice&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TweenMax.min.js"></script>
+    <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="800" style="display: none;">
+        <defs>
+            <filter id="goo">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
+                <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 35 -15" result="goo" />
+                <feComposite in="SourceGraphic" in2="goo" operator="atop"/>
+            </filter>
+        </defs>
+    </svg>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                        display: ['SF Pro Display', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+                    },
+                    colors: {
+                        accent: {
+                            purple: '#8b5cf6',
+                            blue: '#3b82f6',
+                            cyan: '#06b6d4',
+                            teal: '#14b8a6',
+                        },
+                        dark: {
+                            950: '#030712',
+                            900: '#0a0e17',
+                            850: '#0f1419',
+                            800: '#111827',
+                        },
+                        primary: {
+                            DEFAULT: '#8b5cf6',
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            300: '#c4b5fd',
+                            400: '#a78bfa',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                            900: '#4c1d95',
+                        }
+                    },
+                    fontSize: {
+                        'display': ['8rem', { lineHeight: '1', letterSpacing: '-0.02em', fontWeight: '700' }],
+                        'display-sm': ['6rem', { lineHeight: '1.1', letterSpacing: '-0.02em', fontWeight: '700' }],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.8s ease-out forwards',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'slide-in': 'slideIn 0.6s ease-out forwards',
+                        'gradient': 'gradient 8s ease infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'counter': 'counter 2s ease-out forwards',
+                        'border-flow': 'borderFlow 3s ease infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        slideIn: {
+                            '0%': { transform: 'translateX(-100%)' },
+                            '100%': { transform: 'translateX(0)' }
+                        },
+                        gradient: {
+                            '0%, 100%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' }
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 20px rgba(139, 92, 246, 0.3), 0 0 40px rgba(139, 92, 246, 0.1)' },
+                            '100%': { boxShadow: '0 0 30px rgba(139, 92, 246, 0.5), 0 0 60px rgba(139, 92, 246, 0.2)' }
+                        },
+                        counter: {
+                            '0%': { transform: 'scale(0.9)', opacity: '0' },
+                            '50%': { transform: 'scale(1.05)' },
+                            '100%': { transform: 'scale(1)', opacity: '1' }
+                        },
+                        borderFlow: {
+                            '0%, 100%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+	:root { --mx: 50vw; --my: 50vh; }
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    background: #0a0e17;
+    color: #fff;
+  }
+  /* мягкий интерактивный спот, следует за курсором */
+  .hero::before{
+    content:"";
+    position:absolute; inset:-20vmax;
+    background:
+      radial-gradient(650px 650px at var(--mx) var(--my), rgba(64,190,255,.08), transparent 60%),
+      radial-gradient(420px 420px at calc(var(--mx) + 60px) calc(var(--my) + 40px), rgba(0,255,200,.05), transparent 60%);
+    filter: blur(20px);
+    pointer-events:none;
+    z-index:0;
+    opacity: 0.5;
+    will-change: background-position;
+  }
+
+  /* Контент хиро */
+  .hero-inner { position:relative; z-index:2; text-align:center; }
+  .hero h1{
+    margin:0 0 .4rem; font-size: clamp(36px, 7vw, 72px); line-height:1.05; font-weight:400;
+    font-family: 'Alice', serif;
+    letter-spacing:.4px;
+    text-shadow: 0 1px 0 rgba(255,255,255,.08), 0 10px 40px rgba(0,0,0,.45);
+  }
+  .hero p{
+    margin:.6rem 0 1.4rem; font-size: clamp(14px, 1.6vw, 20px); opacity:.85;
+  }
+  .hero .links { display:flex; gap:18px; justify-content:center; flex-wrap:wrap; }
+  .hero .links a{ color:#67e8f9; text-decoration:none; opacity:.9 }
+  .hero .links a:hover{ opacity:1; text-decoration:underline }
+
+  /* уважение к prefers-reduced-motion */
+  @media (prefers-reduced-motion: reduce){
+    .hero::before{ 
+      opacity: 0.28;
+      will-change: auto;
+    }
+  }
+	
+	
+        @media print {
+            .no-print { display: none; }
+            body { background: white; }
+        }
+        
+        /* Grain Texture Background */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        /* Premium Typography */
+        .display-hero {
+            font-size: clamp(4rem, 12vw, 10rem);
+            line-height: 0.95;
+            letter-spacing: -0.02em;
+            font-weight: 700;
+            font-feature-settings: 'ss01', 'cv01', 'cv02';
+        }
+        
+        /* Enhanced Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 25%, #7c3aed 50%, #c084fc 75%, #e9d5ff 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient 8s ease infinite;
+        }
+        
+        /* Premium Glass Effect */
+        .glass-effect {
+            background: linear-gradient(135deg, rgba(17, 24, 39, 0.7) 0%, rgba(17, 24, 39, 0.5) 100%);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        /* Multi-layer Shadow */
+        .shadow-premium {
+            box-shadow: 
+                0 0 0 1px rgba(139, 92, 246, 0.1),
+                0 2px 4px rgba(0, 0, 0, 0.2),
+                0 8px 16px rgba(0, 0, 0, 0.2),
+                0 16px 32px rgba(0, 0, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+        
+        /* Glow Effect */
+        .glow-purple {
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.3), 0 0 60px rgba(139, 92, 246, 0.1);
+        }
+        
+        .glow-blue {
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.3), 0 0 60px rgba(59, 130, 246, 0.1);
+        }
+        
+        .glow-cyan {
+            box-shadow: 0 0 30px rgba(6, 182, 212, 0.3), 0 0 60px rgba(6, 182, 212, 0.1);
+        }
+        
+        /* Border Gradient Animation */
+        .border-gradient {
+            position: relative;
+            background: linear-gradient(135deg, rgba(17, 24, 39, 0.7) 0%, rgba(17, 24, 39, 0.5) 100%);
+            border: 1px solid transparent;
+        }
+
+        .border-gradient::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            background: linear-gradient(90deg, #8b5cf6, #3b82f6, #06b6d4, #14b8a6);
+            background-size: 300% 300%;
+            border-radius: inherit;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            animation: borderFlow 3s ease infinite;
+        }
+        
+        
+        /* Theme Toggle Button */
+        .theme-toggle {
+            background: transparent;
+            color: rgba(156, 163, 175, 1);
+            width: 2rem;
+            height: 2rem;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+            backdrop-filter: blur(8px);
+        }
+        
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transform: translateY(-1px);
+        }
+        
+        [data-theme="light"] .theme-toggle {
+            color: rgba(107, 114, 128, 1);
+        }
+        
+        [data-theme="light"] .theme-toggle:hover {
+            background: rgba(0, 0, 0, 0.15);
+            color: rgba(0, 0, 0, 0.9);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .theme-toggle svg {
+            width: 1rem;
+            height: 1rem;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        
+        .theme-toggle .sun-icon {
+            display: block;
+        }
+        
+        .theme-toggle .moon-icon {
+            display: none;
+        }
+        
+        /* Light theme styles */
+        [data-theme="light"] {
+            --bg-color: #ffffff;
+            --text-color: #0a0e17;
+            --text-gray: #4b5563;
+            --text-gray-light: #6b7280;
+            --border-color: rgba(0, 0, 0, 0.1);
+        }
+        
+        [data-theme="light"] body {
+            background: var(--bg-color) !important;
+            color: var(--text-color);
+        }
+        
+        [data-theme="light"] .bg-dark-900 {
+            background: var(--bg-color) !important;
+        }
+        
+        [data-theme="light"] .theme-toggle .sun-icon {
+            display: none;
+        }
+        
+        [data-theme="light"] .theme-toggle .moon-icon {
+            display: block;
+        }
+        
+        [data-theme="light"] .hero {
+            background: var(--bg-color);
+            color: var(--text-color);
+        }
+        
+        [data-theme="light"] .hero h1 {
+            text-shadow: none;
+        }
+        
+        [data-theme="light"] .text-gray-300 {
+            color: var(--text-gray);
+        }
+        
+        [data-theme="light"] .text-gray-400 {
+            color: var(--text-gray-light);
+        }
+        
+        [data-theme="light"] .text-gray-500 {
+            color: var(--text-gray-light);
+        }
+        
+        [data-theme="light"] .text-white {
+            color: var(--text-color);
+        }
+        
+        [data-theme="light"] .border-gray-800 {
+            border-color: var(--border-color);
+        }
+        
+        [data-theme="light"] .glass-effect {
+            background: rgba(255, 255, 255, 0.8);
+            border-color: var(--border-color);
+        }
+        
+        [data-theme="light"] .hero::before {
+            opacity: 0.2;
+        }
+        
+        [data-theme="light"] [class*="border-gray-800"] {
+            border-color: var(--border-color) !important;
+        }
+        
+        /* Timeline bullets - remove black border in light theme */
+        [data-theme="light"] [class*="border-dark-900"] {
+            border-color: rgba(255, 255, 255, 0.9) !important;
+        }
+        
+        /* Timeline bullets shadow in light theme */
+        [data-theme="light"] [class*="shadow-purple-500"],
+        [data-theme="light"] [class*="shadow-blue-500"],
+        [data-theme="light"] [class*="shadow-cyan-500"],
+        [data-theme="light"] [class*="shadow-teal-500"] {
+            box-shadow: 0 10px 15px -3px rgba(139, 92, 246, 0.2), 0 4px 6px -2px rgba(139, 92, 246, 0.15) !important;
+        }
+        #contact {
+            scroll-margin-top: 2rem;
+            background: #0a0e17;
+        }
+        
+        @media (max-width: 640px) {
+            #contact {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+            #contact .max-w-4xl {
+                width: 100%;
+                padding: 0;
+            }
+        }
+        
+        .cal-embed-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            min-height: 700px;
+            height: 700px;
+            background: #0a0e17;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05),
+                        0 2px 4px rgba(0, 0, 0, 0.2),
+                        0 8px 16px rgba(0, 0, 0, 0.2);
+            margin: 0 auto;
+            box-sizing: border-box;
+            padding: 0;
+        }
+        
+        .cal-embed-container iframe {
+            width: 100%;
+            min-height: 700px;
+            height: 700px;
+            background: #0a0e17;
+            display: block;
+            border: none;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+        
+        @media (max-width: 768px) {
+            .cal-embed-container {
+                min-height: 650px;
+                height: 650px;
+                border-radius: 8px;
+                width: 100%;
+            }
+            .cal-embed-container iframe {
+                min-height: 650px;
+                height: 650px;
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .cal-embed-container {
+                min-height: 600px;
+                height: 600px;
+                border-radius: 8px;
+                margin: 0;
+                width: 100%;
+            }
+            .cal-embed-container iframe {
+                min-height: 600px;
+                height: 600px;
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .cal-embed-container {
+                min-height: 550px;
+                height: 550px;
+                border-radius: 6px;
+                width: 100%;
+            }
+            .cal-embed-container iframe {
+                min-height: 550px;
+                height: 550px;
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 360px) {
+            .cal-embed-container {
+                min-height: 500px;
+                height: 500px;
+                width: 100%;
+            }
+            .cal-embed-container iframe {
+                min-height: 500px;
+                height: 500px;
+                width: 100%;
+            }
+        }
+        
+        [data-theme="light"] #contact {
+            background: var(--bg-color);
+        }
+        
+        [data-theme="light"] #contact h2 {
+            color: var(--text-color);
+        }
+        
+        [data-theme="light"] #contact p {
+            color: var(--text-gray);
+        }
+        
+        [data-theme="light"] #contact a.hover-button-link {
+            color: rgba(0, 0, 0, 0.9);
+        }
+        
+        [data-theme="light"] #contact a.hover-button-link span {
+            color: rgba(0, 0, 0, 0.9);
+            mix-blend-mode: normal;
+        }
+        
+        /* Custom Cursor Styles */
+        html, body {
+            cursor: none;
+        }
+        
+        /* Убираем стандартный курсор для всех интерактивных элементов */
+        a, button, [role="button"], input, textarea, select {
+            cursor: none !important;
+        }
+        
+        @media (hover: none) and (pointer: coarse) {
+            html, body {
+                cursor: auto;
+            }
+            .Cursor {
+                display: none;
+            }
+            a, button, [role="button"], input, textarea, select {
+                cursor: auto !important;
+            }
+        }
+        
+        .Cursor {
+            pointer-events: none;
+            position: fixed;
+            display: block;
+            border-radius: 0;
+            transform-origin: center center;
+            mix-blend-mode: difference;
+            top: 0;
+            left: 0;
+            z-index: 10000;
+            filter: url("#goo");
+        }
+        
+        .Cursor span {
+            position: absolute;
+            display: block;
+            width: 26px;
+            height: 26px;
+            border-radius: 20px;
+            background-color: white;
+            transform-origin: center center;
+            left: 0;
+            top: 0;
+            transform: translate(-50%, -50%);
+        }
+        /* Hover Button Effect */
+        .hover-button {
+            position: relative;
+            display: inline-block;
+            overflow: hidden;
+            padding: 0.625rem 1.5rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            font-weight: 500;
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.9);
+            z-index: 1;
+        }
+        
+        .hover-button .bg {
+            pointer-events: none;
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.95);
+            height: 100%;
+            width: 125%;
+            display: block;
+            top: 0;
+            left: 0;
+            transform: translateX(-112%) skew(-10deg);
+            z-index: 0;
+        }
+        
+        [data-theme="light"] .hover-button .bg {
+            background-color: rgba(0, 0, 0, 0.95);
+        }
+        
+        .hover-button span {
+            position: relative;
+            z-index: 1;
+            color: rgba(255, 255, 255, 0.9);
+            mix-blend-mode: difference;
+        }
+        
+        [data-theme="light"] .hover-button {
+            color: rgba(0, 0, 0, 0.9);
+            border-color: rgba(0, 0, 0, 0.2);
+        }
+        
+        [data-theme="light"] .hover-button span {
+            color: rgba(0, 0, 0, 0.9);
+            transition: color 0.65s ease-out;
+        }
+        
+        [data-theme="light"] .hover-button.is-hovered span {
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .hover-button-link {
+            position: relative;
+            display: inline-block;
+            overflow: hidden;
+            padding: 0;
+            margin: 0;
+            color: inherit;
+            text-decoration: none;
+            vertical-align: baseline;
+            line-height: inherit;
+        }
+        
+        /* Для email ссылки в тексте - inline-block с минимальными отступами */
+        p .hover-button-link,
+        .text-gray-300 .hover-button-link,
+        .text-gray-400 .hover-button-link {
+            display: inline-block;
+            vertical-align: baseline;
+            line-height: inherit;
+            white-space: nowrap;
+        }
+        
+        .hover-button-link .bg {
+            pointer-events: none;
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.95);
+            height: 0.1em;
+            width: 125%;
+            display: block;
+            bottom: 0;
+            left: 0;
+            transform: translateX(-112%) skew(-10deg);
+            z-index: -1;
+            transition: transform 0.65s ease-out, height 0.65s ease-out;
+        }
+        
+        [data-theme="light"] .hover-button-link .bg {
+            background-color: rgba(0, 0, 0, 0.95);
+        }
+        
+        .hover-button-link.is-hovered .bg {
+            height: 0.2em;
+        }
+        
+        .hover-button-link span {
+            position: relative;
+            z-index: 1;
+            display: inline;
+        }
+        
+        [data-theme="light"] .hover-button-link span {
+            color: rgba(0, 0, 0, 0.9);
+            mix-blend-mode: normal;
+        }
+        
+        /* В светлой теме убираем mix-blend-mode для email ссылки */
+        [data-theme="light"] p .hover-button-link span,
+        [data-theme="light"] .text-gray-300 .hover-button-link span {
+            mix-blend-mode: normal;
+            color: rgba(0, 0, 0, 0.9);
+        }
+        
+        .separator-dot {
+            display: inline-block;
+            vertical-align: middle;
+            line-height: 1;
+        }
+        
+        .hover-button-text {
+            position: relative;
+            display: inline-block;
+            overflow: hidden;
+            padding: 0.125rem 0;
+        }
+        
+        .hover-button-text .bg {
+            pointer-events: none;
+            position: absolute;
+            background-color: rgba(139, 92, 246, 0.2);
+            height: 100%;
+            width: 125%;
+            display: block;
+            top: 0;
+            left: 0;
+            transform: translateX(-112%) skew(-10deg);
+            z-index: 0;
+        }
+        
+        .hover-button-text span {
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Impact Blocks - Minimalist with Hover */
+        .impact-block {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .impact-block:hover {
+            background: linear-gradient(to bottom right, var(--impact-color), transparent);
+            border-color: var(--impact-border-color);
+        }
+        
+        .impact-block:hover .impact-icon-bg {
+            background-color: var(--impact-icon-bg);
+        }
+        
+        .impact-block:hover .impact-title {
+            color: var(--impact-title-color);
+        }
+        
+        
+        /* Impact Block Variants */
+        .impact-block-purple {
+            --impact-color: rgba(139, 92, 246, 0.1);
+            --impact-border-color: rgba(139, 92, 246, 0.2);
+            --impact-icon-bg: rgba(139, 92, 246, 0.2);
+            --impact-title-color: rgba(196, 181, 253, 1);
+        }
+        
+        .impact-block-blue {
+            --impact-color: rgba(59, 130, 246, 0.1);
+            --impact-border-color: rgba(59, 130, 246, 0.2);
+            --impact-icon-bg: rgba(59, 130, 246, 0.2);
+            --impact-title-color: rgba(147, 197, 253, 1);
+        }
+        
+        .impact-block-cyan {
+            --impact-color: rgba(6, 182, 212, 0.1);
+            --impact-border-color: rgba(6, 182, 212, 0.2);
+            --impact-icon-bg: rgba(6, 182, 212, 0.2);
+            --impact-title-color: rgba(103, 232, 249, 1);
+        }
+        
+        .impact-block-teal {
+            --impact-color: rgba(20, 184, 166, 0.1);
+            --impact-border-color: rgba(20, 184, 166, 0.2);
+            --impact-icon-bg: rgba(20, 184, 166, 0.2);
+            --impact-title-color: rgba(94, 234, 212, 1);
+        }
+        
+        .impact-block-green {
+            --impact-color: rgba(34, 197, 94, 0.1);
+            --impact-border-color: rgba(34, 197, 94, 0.2);
+            --impact-icon-bg: rgba(34, 197, 94, 0.2);
+            --impact-title-color: rgba(134, 239, 172, 1);
+        }
+        
+        .impact-icon-bg {
+            background-color: transparent;
+            transition: background-color 0.3s ease;
+        }
+        
+        .impact-title {
+            color: rgba(156, 163, 175, 1);
+            transition: color 0.3s ease;
+        }
+        
+        .impact-arrow {
+            color: rgba(156, 163, 175, 1);
+            transition: color 0.3s ease;
+        }
+        
+        .list-marker {
+            color: rgba(156, 163, 175, 1);
+        }
+        
+        [data-theme="light"] .impact-block {
+            border-color: rgba(0, 0, 0, 0.1);
+        }
+        
+        [data-theme="light"] .impact-title {
+            color: rgba(107, 114, 128, 1);
+        }
+        
+        [data-theme="light"] .impact-arrow {
+            color: rgba(107, 114, 128, 1);
+        }
+        
+        [data-theme="light"] .list-marker {
+            color: rgba(107, 114, 128, 1);
+        }
+        
+        .impact-block:hover .impact-arrow {
+            color: rgba(156, 163, 175, 1);
+        }
+        
+        /* Counter Animation */
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(20px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        .counter-animate {
+            animation: countUp 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        
+        /* Fade animations */
+        .fade-in { animation: fadeIn 0.8s ease-out forwards; }
+        .fade-in-up { animation: fadeInUp 0.8s ease-out forwards; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-dark-900 text-gray-300 antialiased">
+    <!-- HERO SECTION -->
+    <section class="min-h-screen flex flex-col relative overflow-hidden hero" id="top">
+        <!-- Enhanced Background with Glow -->
+        <div class="absolute inset-0"></div>
+        
+        <!-- Header -->
+        <header class="relative z-10 flex flex-row justify-between items-center px-4 pt-4 sm:px-6 sm:pt-6 md:px-12 md:pt-12">
+            <div class="text-xs sm:text-sm font-normal text-gray-400 flex-shrink-0">
+                <a href="https://www.linkedin.com/in/егор-шугаев-03735078/" target="_blank" rel="noopener" class="hover-button-link transition-colors" tabindex="0" aria-label="LinkedIn">
+                    <span class="bg"></span>
+                    <span>LinkedIn</span>
+                </a>
+                <span class="mx-2"></span>
+                <a href="https://hh.ru/resume/10711c41ff0f6d32e10039ed1f6d776946774e" target="_blank" rel="noopener" class="hover-button-link transition-colors" tabindex="0" aria-label="Headhunter">
+                    <span class="bg"></span>
+                    <span>HeadHunter</span>
+                </a>
+            </div>
+            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme" tabindex="0">
+                <svg class="sun-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                </svg>
+                <svg class="moon-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                </svg>
+            </button>
+        </header>
+        
+        <!-- Main Content - Centered -->
+        <div class="flex-1 flex items-center justify-center px-4 sm:px-6 relative z-10 py-8 sm:py-12">
+            <div class="text-center max-w-4xl mx-auto">
+                <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold mb-4 sm:mb-6 tracking-tight" style="font-size: clamp(2.5rem, 7vw, 6rem); letter-spacing: -0.03em; line-height: 1.1;">
+                    Егор Шугаев
+                </h1>
+                <div class="space-y-3 sm:space-y-4">
+                    <p class="text-base sm:text-lg md:text-xl lg:text-2xl font-normal leading-relaxed text-gray-300 px-2" style="letter-spacing: 0.01em;">
+                        Арт-директор / Дизайн-менеджер / Преподаватель
+                    </p>
+                    
+                    <div class="mt-6 sm:mt-8">
+                        <a href="#contact" class="hover-button contact-btn text-sm sm:text-base font-medium" tabindex="0">
+                            <div class="bg"></div>
+                            <span>Связаться</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="absolute bottom-0 left-0 right-0 z-10 px-4 sm:px-6 pb-6 sm:pb-8 md:px-12 md:pb-12">
+            <div class="w-full flex flex-row justify-between items-center pt-6 sm:pt-8">
+                <a href="https://hh.ru/resume_converter/%D0%A8%D1%83%D0%B3%D0%B0%D0%B5%D0%B2%20%D0%95%D0%B3%D0%BE%D1%80%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D0%BE%D0%B2%D0%B8%D1%87.pdf?hash=10711c41ff0f6d32e10039ed1f6d776946774e&type=pdf&hhtmFrom=&hhtmSource=resume" target="_blank" rel="noopener" class="hover-button-link transition-colors" tabindex="0" aria-label="Скачать CV" id="footer-status">
+                    <span class="bg"></span>
+                    <span>Скачать CV</span>
+                </a>
+                <div id="footer-location" class="text-xs sm:text-sm font-normal text-gray-300 transition-opacity duration-300">Москва</div>
+            </div>
+        </footer>
+    </section>
+
+    <!-- Custom Cursor Element -->
+    <div id="cursor" class="Cursor"></div>
+
+<!-- CUSTOM CURSOR SCRIPT -->
+<script>
+(function(){
+    // Проверка настройки prefers-reduced-motion
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+        return;
+    }
+    
+    const cursor = document.getElementById("cursor");
+    if (!cursor) return;
+    
+    const amount = 20;
+    const sineDots = Math.floor(amount * 0.3);
+    const width = 26;
+    const idleTimeout = 450;
+    let lastFrame = 0;
+    let mousePosition = {x: 0, y: 0};
+    let dots = [];
+    let timeoutID;
+    let idle = false;
+    
+    class Dot {
+        constructor(index = 0) {
+            this.index = index;
+            this.anglespeed = 0.05;
+            this.x = 0;
+            this.y = 0;
+            this.scale = 1 - 0.05 * index;
+            this.range = width / 2 - width / 2 * this.scale + 2;
+            this.limit = width * 0.75 * this.scale;
+            this.element = document.createElement("span");
+            
+            if (typeof TweenMax !== 'undefined') {
+                TweenMax.set(this.element, {scale: this.scale, x: 0, y: 0, transformOrigin: "center center"});
+            } else {
+                this.element.style.transform = `scale(${this.scale}) translate(-50%, -50%)`;
+                this.element.style.left = '0px';
+                this.element.style.top = '0px';
+            }
+            cursor.appendChild(this.element);
+        }
+        
+        lock() {
+            this.lockX = this.x;
+            this.lockY = this.y;
+            this.angleX = Math.PI * 2 * Math.random();
+            this.angleY = Math.PI * 2 * Math.random();
+        }
+        
+        draw(delta) {
+            if (!idle || this.index <= sineDots) {
+                if (typeof TweenMax !== 'undefined') {
+                    TweenMax.set(this.element, {x: this.x, y: this.y, scale: this.scale});
+                } else {
+                    this.element.style.left = this.x + 'px';
+                    this.element.style.top = this.y + 'px';
+                    this.element.style.transform = `scale(${this.scale}) translate(-50%, -50%)`;
+                }
+            } else {
+                this.angleX += this.anglespeed;
+                this.angleY += this.anglespeed;
+                this.y = this.lockY + Math.sin(this.angleY) * this.range;
+                this.x = this.lockX + Math.sin(this.angleX) * this.range;
+                if (typeof TweenMax !== 'undefined') {
+                    TweenMax.set(this.element, {x: this.x, y: this.y, scale: this.scale});
+                } else {
+                    this.element.style.left = this.x + 'px';
+                    this.element.style.top = this.y + 'px';
+                    this.element.style.transform = `scale(${this.scale}) translate(-50%, -50%)`;
+                }
+            }
+        }
+    }
+    
+    function startIdleTimer() {
+        timeoutID = setTimeout(goInactive, idleTimeout);
+        idle = false;
+    }
+    
+    function resetIdleTimer() {
+        clearTimeout(timeoutID);
+        startIdleTimer();
+    }
+    
+    function goInactive() {
+        idle = true;
+        for (let dot of dots) {
+            dot.lock();
+        }
+    }
+    
+    function buildDots() {
+        for (let i = 0; i < amount; i++) {
+            let dot = new Dot(i);
+            dots.push(dot);
+        }
+    }
+    
+    const onMouseMove = event => {
+        mousePosition.x = event.clientX;
+        mousePosition.y = event.clientY;
+        resetIdleTimer();
+    };
+    
+    const onTouchMove = (event) => {
+        mousePosition.x = event.touches[0].clientX;
+        mousePosition.y = event.touches[0].clientY;
+        resetIdleTimer();
+    };
+    
+    const render = timestamp => {
+        const delta = timestamp - lastFrame;
+        positionCursor(delta);
+        lastFrame = timestamp;
+        requestAnimationFrame(render);
+    };
+    
+    const positionCursor = delta => {
+        let x = mousePosition.x;
+        let y = mousePosition.y;
+        dots.forEach((dot, index, dots) => {
+            let nextDot = dots[index + 1] || dots[0];
+            dot.x = x;
+            dot.y = y;
+            dot.draw(delta);
+            if (!idle || index <= sineDots) {
+                const dx = (nextDot.x - dot.x) * 0.35;
+                const dy = (nextDot.y - dot.y) * 0.35;
+                x += dx;
+                y += dy;
+            }
+        });
+    };
+    
+    function init() {
+        window.addEventListener("mousemove", onMouseMove);
+        window.addEventListener("touchmove", onTouchMove);
+        lastFrame = performance.now();
+        buildDots();
+        render(lastFrame);
+    }
+    
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
+</script>
+
+    <!-- MAIN CONTAINER -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pb-16 sm:pb-20 md:pb-24">
+        
+        <!-- SUMMARY -->
+        <section class="mb-20 sm:mb-24 md:mb-32 pb-12 sm:pb-16 border-b border-gray-800/50">
+            <div class="max-w-4xl space-y-6 sm:space-y-8">
+                <p class="text-base sm:text-lg md:text-xl leading-relaxed sm:leading-relaxed text-gray-300 font-normal">
+                    С 2018 года работаю руководителем дизайн-направлений: МТС, Ozon и Газпром нефть.
+                </p>
+                
+                <div class="space-y-3 sm:space-y-4">
+                    <p class="text-xs sm:text-sm text-gray-500 uppercase tracking-wider">Горжусь тем что:</p>
+                    
+                    <ul class="space-y-2.5 sm:space-y-3 text-base sm:text-lg md:text-xl leading-relaxed text-gray-300 font-normal">
+                        <li>— Формировал дизайн-стратегию МТС</li>
+                        <li>— Заложил основы дизайн-коммьюнити в Ozon</li>
+                        <li>— Развивал open-source дизайн-систему Consta</li>
+                        <li>— Получил награду за улучшение hr-сервиса Газпром нефть</li>
+                        <li>— Преподаю прикладное использование ИИ, в том числе в ВШЭ</li>
+                    </ul>
+                </div>
+                
+                <p class="text-base sm:text-lg md:text-xl leading-relaxed sm:leading-relaxed text-gray-300 font-normal pt-3 sm:pt-4">
+                    Мне нравится решать проблемы бизнеса за счет выстраивания прозрачных процессов, роста коммьюнити и компетенций дизайнеров, а также внедрения новых технологий
+                </p>
+            </div>
+        </section>
+
+        <!-- VISUAL TIMELINE -->
+        <section id="experience" class="mb-20 sm:mb-24 md:mb-32">
+            <h2 class="text-xs font-semibold text-gray-500 tracking-wider uppercase mb-8 sm:mb-12">Опыт работы</h2>
+            
+            <div class="relative">
+                <!-- Timeline Line -->
+                <div class="hidden md:block absolute left-0 top-0 bottom-0 w-px bg-gray-800/50 ml-2"></div>
+
+            <!-- MTS Current -->
+                <article class="relative mb-16 sm:mb-20 md:mb-24 md:pl-12">
+                    <div class="hidden md:block absolute left-0 w-5 h-5 bg-red-500 rounded-full border-4 border-dark-900 shadow-lg shadow-red-500/50" style="transform: translateX(-50%) translateY(-50%); left: 0.5rem; top: 4.5rem;"></div>
+                    
+                    <div class="glass-effect rounded-xl sm:rounded-2xl p-4 sm:p-6 md:p-8 border border-gray-800 transition-all duration-500">
+                        <!-- Header -->
+                        <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-3 sm:gap-4 mb-4 sm:mb-6">
+                            <div class="flex-1">
+                                <h3 class="text-xl sm:text-2xl font-bold text-white mb-1.5 sm:mb-2">МТС</h3>
+                                <div class="text-base sm:text-lg text-primary font-medium mb-2 sm:mb-3">Руководитель дизайн-направления</div>
+                                <div class="text-xs sm:text-sm text-gray-400 leading-relaxed">8 команд • 6 дизайн-лидов • 40+ дизайнеров • Портфель: Мой МТС, mts.ru, voice, fintech</div>
+                            </div>
+                            <div class="text-xs sm:text-sm text-gray-500 tabular-nums md:text-right whitespace-nowrap">2024–2025</div>
+                        </div>
+                        
+                        <!-- Dual Impact -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-4 sm:mb-6">
+                            <!-- Business Impact -->
+                            <div class="impact-block impact-block-purple rounded-lg sm:rounded-xl p-4 sm:p-6">
+                                <div class="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
+                                    <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-lg impact-icon-bg flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-3 h-3 sm:w-4 sm:h-4 text-purple-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="text-[10px] sm:text-xs font-semibold impact-title tracking-[0.15em]">BUSINESS IMPACT</div>
+                                </div>
+                                <ul class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-gray-300 leading-relaxed">
+                                    <li class="flex items-center gap-2">
+                                        <span class="list-marker flex-shrink-0">→</span>
+                                        <span><span class="text-white font-semibold">−40%</span> затрат на коммуникации</span>
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <span class="list-marker flex-shrink-0">→</span>
+                                        <span><span class="text-white font-semibold">−60%</span> Time-to-Market</span>
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <span class="list-marker flex-shrink-0">→</span>
+                                        <span>Цикл MVP: <span class="text-white font-semibold">3 недели → 10 дней</span></span>
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <span class="list-marker flex-shrink-0">→</span>
+                                        <span><span class="text-white font-semibold">−45%</span> переделок через дизайн-ревью</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <!-- User Impact -->
+                            <div class="impact-block impact-block-blue rounded-lg sm:rounded-xl p-4 sm:p-6">
+                                <div class="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
+                                    <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-lg impact-icon-bg flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-3 h-3 sm:w-4 sm:h-4 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                            <circle cx="12" cy="7" r="4"></circle>
+                                        </svg>
+                                    </div>
+                                    <div class="text-[10px] sm:text-xs font-semibold impact-title tracking-[0.15em]">USER IMPACT</div>
+                                </div>
+                                <ul class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-gray-300 leading-relaxed">
+                                    <li class="flex items-center gap-2">
+                                        <span class="list-marker flex-shrink-0">→</span>
+                                        <span><span class="text-white font-semibold">80 млн</span> абонентов МТС</span>
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <span class="list-marker flex-shrink-0">→</span>
+                                        <span><span class="text-white font-semibold">16.8 млн</span> экосистемных клиентов</span>
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <span class="list-marker flex-shrink-0">→</span>
+                                        <span><span class="text-white font-semibold">+30%</span> качественных гипотез через AI</span>
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <span class="list-marker flex-shrink-0">→</span>
+                                        <span><span class="text-white font-semibold">100%</span> дизайнеров используют AI</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <!-- Details -->
+                        <div class="space-y-3 sm:space-y-4">
+                            <div>
+                                <h4 class="text-xs sm:text-sm font-semibold text-white mb-2 sm:mb-3">Контекст и масштаб</h4>
+                                <ul class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-gray-400 leading-relaxed">
+                                    <li class="flex items-center gap-2"><span class="list-marker flex-shrink-0">—</span> Управление дизайн-стратегией департамента «Цифровые витрины»</li>
+                                    <li class="flex items-center gap-2"><span class="list-marker flex-shrink-0">—</span> Приложение Мой МТС — ключевая витрина экосистемы</li>
+                                    <li class="flex items-center gap-2"><span class="list-marker flex-shrink-0">—</span> Создан AI Adoption Framework для команды</li>
+                                </ul>
+                            </div>
+                        </div>
+                </div>
+            </article>
+
+            <!-- Gazprom -->
+                <article class="relative mb-16 sm:mb-20 md:mb-24 md:pl-12">
+                    <div class="hidden md:block absolute left-0 w-5 h-5 bg-blue-500 rounded-full border-4 border-dark-900 shadow-lg shadow-blue-500/50" style="transform: translateX(-50%) translateY(-50%); left: 0.5rem; top: 4.5rem;"></div>
+                    
+                    <div class="glass-effect rounded-xl sm:rounded-2xl p-4 sm:p-6 md:p-8 border border-gray-800 transition-all duration-500">
+                        <!-- Header -->
+                        <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-3 sm:gap-4 mb-3 sm:mb-4">
+                            <div class="flex-1">
+                                <h3 class="text-xl sm:text-2xl font-bold text-white mb-1.5 sm:mb-2">Газпром нефть</h3>
+                                <div class="text-base sm:text-lg text-primary font-medium mb-2 sm:mb-3">Дизайн-директор (Head of Design)</div>
+                                <div class="text-xs sm:text-sm text-gray-400 leading-relaxed">76 команд • 42 дизайн-лида • 100+ дизайнеров</div>
+                            </div>
+                            <div class="text-xs sm:text-sm text-gray-500 tabular-nums md:text-right whitespace-nowrap">2022–2024</div>
+                        </div>
+                        
+                        <div class="text-[10px] sm:text-xs italic text-gray-500 mb-4 sm:mb-6 opacity-70">Ушел в связи с реструктуризацией компании</div>
+                        
+                        <!-- Award Badge -->
+                        <div class="bg-gradient-to-r from-yellow-500/10 via-amber-500/10 to-orange-500/10 rounded-lg sm:rounded-xl p-4 sm:p-5 border border-yellow-500/30 mb-4 sm:mb-6">
+                            <div class="flex items-center gap-3 sm:gap-4">
+                                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-gradient-to-br from-yellow-500/30 to-amber-500/20 flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-5 h-5 sm:w-6 sm:h-6 text-yellow-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                                        <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                                        <path d="M4 22h16"></path>
+                                        <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                                        <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                                        <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                                    </svg>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="text-xs sm:text-sm font-semibold text-yellow-400 mb-1">CX Awards 2024 — Победитель</div>
+                                    <div class="text-[10px] sm:text-xs text-gray-400 leading-relaxed">За лучшие инициативы единого сервисного опыта в корпоративном сегменте</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Dual Impact -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-4 sm:mb-6">
+                            <!-- Business Impact -->
+                            <div class="impact-block impact-block-cyan rounded-lg sm:rounded-xl p-4 sm:p-6">
+                                <div class="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
+                                    <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-lg impact-icon-bg flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-3 h-3 sm:w-4 sm:h-4 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <line x1="12" y1="1" x2="12" y2="23"></line>
+                                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="text-[10px] sm:text-xs font-semibold impact-title tracking-[0.15em]">BUSINESS IMPACT</div>
+                                </div>
+                                <ul class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-gray-300 leading-relaxed">
+                                    <li class="flex items-center gap-2">
+                                        <span class="list-marker flex-shrink-0">→</span>
+                                        <span><span class="text-white font-semibold">ROI 300%</span> от дизайн-системы</span>
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <span class="list-marker flex-shrink-0">→</span>
+                                        <span><span class="text-white font-semibold">−40%</span> трудозатрат дизайнеров</span>
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <span class="list-marker flex-shrink-0">→</span>
+                                        <span>Time-to-hire: <span class="text-white font-semibold">90 → 45 дней</span></span>
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <span class="list-marker flex-shrink-0">→</span>
+                                        <span><span class="text-white font-semibold">25%</span> экономия бюджета в тендерах</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- Team Impact -->
+                            <div class="impact-block impact-block-teal rounded-lg sm:rounded-xl p-4 sm:p-6">
+                                <div class="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
+                                    <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-lg impact-icon-bg flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-3 h-3 sm:w-4 sm:h-4 text-teal-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                            <circle cx="9" cy="7" r="4"></circle>
+                                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="text-[10px] sm:text-xs font-semibold impact-title tracking-[0.15em]">TEAM IMPACT</div>
+                                </div>
+                                <ul class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-gray-300 leading-relaxed">
+                                    <li class="flex items-center gap-2">
+                                        <span class="list-marker flex-shrink-0">→</span>
+                                        <span><span class="text-white font-semibold">95%</span> retention команды</span>
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <span class="list-marker flex-shrink-0">→</span>
+                                        <span><span class="text-white font-semibold">42</span> дизайн-лида выросли внутри</span>
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <span class="list-marker flex-shrink-0">→</span>
+                                        <span>Design Maturity: <span class="text-white font-semibold">Level 2 → 4</span></span>
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <span class="list-marker flex-shrink-0">→</span>
+                                        <span><span class="text-white font-semibold">40%</span> внутренняя мобильность</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <!-- Details -->
+                        <div class="space-y-3 sm:space-y-4">
+                            <div>
+                                <h4 class="text-xs sm:text-sm font-semibold text-white mb-2 sm:mb-3">Open-source дизайн-система Consta</h4>
+                                <ul class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-gray-400 leading-relaxed">
+                                    <li class="flex items-center gap-2"><span class="list-marker flex-shrink-0">—</span> 50+ цифровых решений, включая флагманский «Когнитивный геолог»</li>
+                                    <li class="flex items-center gap-2"><span class="list-marker flex-shrink-0">—</span> 10,000+ загрузок Figma Community, 28 репозиториев GitHub</li>
+                                    <li class="flex items-center gap-2"><span class="list-marker flex-shrink-0">—</span> MIT license — полностью открытая для IT-сообщества</li>
+                                    <li class="flex items-center gap-2"><span class="list-marker flex-shrink-0">—</span> 30+ выступлений на конференциях 2023–2024</li>
+                                </ul>
+                            </div>
+                        </div>
+                </div>
+            </article>
+
+            <!-- OZON -->
+                <article class="relative mb-16 sm:mb-20 md:mb-24 md:pl-12">
+                    <div class="hidden md:block absolute left-0 w-5 h-5 bg-pink-500 rounded-full border-4 border-dark-900 shadow-lg shadow-pink-500/50" style="transform: translateX(-50%) translateY(-50%); left: 0.5rem; top: 4.5rem;"></div>
+                    
+                    <div class="glass-effect rounded-xl sm:rounded-2xl p-4 sm:p-6 md:p-8 border border-gray-800 transition-all duration-500">
+                        <!-- Header -->
+                        <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-3 sm:gap-4 mb-3 sm:mb-4">
+                            <div class="flex-1">
+                                <h3 class="text-xl sm:text-2xl font-bold text-white mb-1.5 sm:mb-2">Ozon</h3>
+                                <div class="text-base sm:text-lg text-primary font-medium mb-2 sm:mb-3">Design Community Lead</div>
+                            </div>
+                            <div class="text-xs sm:text-sm text-gray-500 tabular-nums md:text-right whitespace-nowrap">2022 (6 мес)</div>
+                        </div>
+                        
+                        <div class="text-[10px] sm:text-xs italic text-gray-500 mb-4 sm:mb-6 opacity-70">Короткий период в связи с сокращением позиции</div>
+                        
+                        <!-- Dual Impact -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+                            <!-- HR Brand Impact -->
+                            <div class="impact-block impact-block-purple rounded-lg sm:rounded-xl p-4 sm:p-6">
+                                <div class="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
+                                    <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-lg impact-icon-bg flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-3 h-3 sm:w-4 sm:h-4 text-purple-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="m3 11 18-5v12L3 14v-3z"></path>
+                                            <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="text-[10px] sm:text-xs font-semibold impact-title tracking-[0.15em]">HR BRAND IMPACT</div>
+                                </div>
+                                <ul class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-gray-300 leading-relaxed">
+                                    <li class="flex items-center gap-2">
+                                        <span class="list-marker flex-shrink-0">→</span>
+                                        <span>Telegram: <span class="text-white font-semibold">80 → 17K</span> за месяц</span>
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <span class="list-marker flex-shrink-0">→</span>
+                                        <span><span class="text-white font-semibold">+40%</span> приток кандидатов</span>
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <span class="list-marker flex-shrink-0">→</span>
+                                        <span><span class="text-white font-semibold">−60%</span> отказов от офферов</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <!-- Team Impact -->
+                            <div class="impact-block impact-block-cyan rounded-lg sm:rounded-xl p-4 sm:p-6">
+                                <div class="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
+                                    <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-lg impact-icon-bg flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-3 h-3 sm:w-4 sm:h-4 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                            <circle cx="9" cy="7" r="4"></circle>
+                                            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="text-[10px] sm:text-xs font-semibold impact-title tracking-[0.15em]">TEAM IMPACT</div>
+                                </div>
+                                <ul class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-gray-300 leading-relaxed">
+                                    <li class="flex items-center gap-2">
+                                        <span class="list-marker flex-shrink-0">→</span>
+                                        <span>Retention: <span class="text-white font-semibold">75% → 90%</span></span>
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <span class="list-marker flex-shrink-0">→</span>
+                                        <span>Engagement: <span class="text-white font-semibold">3.2 → 4.5/5</span></span>
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <span class="list-marker flex-shrink-0">→</span>
+                                        <span>Карта компетенций для <span class="text-white font-semibold">150+</span> дизайнеров</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            <!-- MTS Previous -->
+                <article class="relative mb-10 sm:mb-12 md:mb-12 md:pl-12">
+                    <div class="hidden md:block absolute left-0 w-5 h-5 bg-red-500 rounded-full border-4 border-dark-900 shadow-lg shadow-red-500/50" style="transform: translateX(-50%) translateY(-50%); left: 0.5rem; top: 4.5rem;"></div>
+                    
+                    <div class="glass-effect rounded-xl sm:rounded-2xl p-4 sm:p-6 md:p-8 border border-gray-800 transition-all duration-500">
+                        <!-- Header -->
+                        <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-3 sm:gap-4 mb-4 sm:mb-6">
+                            <div class="flex-1">
+                                <h3 class="text-xl sm:text-2xl font-bold text-white mb-1.5 sm:mb-2">МТС</h3>
+                                <div class="text-base sm:text-lg text-primary font-medium mb-2 sm:mb-3">Руководитель дизайна web b2c продуктов</div>
+                                <div class="text-xs sm:text-sm text-gray-400 leading-relaxed">16 команд • 60+ дизайнеров • Fintech, Edtech, Healthtech, Entertainment</div>
+                            </div>
+                            <div class="text-xs sm:text-sm text-gray-500 tabular-nums md:text-right whitespace-nowrap">2018–2021</div>
+                        </div>
+                        
+                        <!-- Dual Impact -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-4 sm:mb-6">
+                            <!-- Product Impact -->
+                            <div class="impact-block impact-block-green rounded-lg sm:rounded-xl p-4 sm:p-6">
+                                <div class="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
+                                    <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-lg impact-icon-bg flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-3 h-3 sm:w-4 sm:h-4 text-green-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                                            <path d="M15 5v14"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="text-[10px] sm:text-xs font-semibold impact-title tracking-[0.15em]">PRODUCT IMPACT</div>
+                                </div>
+                                <ul class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-gray-300 leading-relaxed">
+                                    <li class="flex items-center gap-2">
+                                        <span class="list-marker flex-shrink-0">→</span>
+                                        <span>МТС Cashback: <span class="text-white font-semibold">+72%</span> (8.8 млн users)</span>
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <span class="list-marker flex-shrink-0">→</span>
+                                        <span>Premium: рост <span class="text-white font-semibold">×2</span> квартально</span>
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <span class="list-marker flex-shrink-0">→</span>
+                                        <span>Smart Med: <span class="text-white font-semibold">300%</span> revenue</span>
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <span class="list-marker flex-shrink-0">→</span>
+                                        <span>Вторая память: <span class="text-white font-semibold">1 млн+</span> users</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <!-- System Impact -->
+                            <div class="impact-block impact-block-blue rounded-lg sm:rounded-xl p-4 sm:p-6">
+                                <div class="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
+                                    <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-lg impact-icon-bg flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-3 h-3 sm:w-4 sm:h-4 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                            <path d="M12 1v6m0 6v6"></path>
+                                            <path d="m4.93 4.93 4.24 4.24m5.66 5.66 4.24 4.24"></path>
+                                            <path d="M1 12h6m6 0h6"></path>
+                                            <path d="m4.93 19.07 4.24-4.24m5.66-5.66 4.24-4.24"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="text-[10px] sm:text-xs font-semibold impact-title tracking-[0.15em]">SYSTEM IMPACT</div>
+                                </div>
+                                <ul class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-gray-300 leading-relaxed">
+                                    <li class="flex items-center gap-2">
+                                        <span class="list-marker flex-shrink-0">→</span>
+                                        <span>Система грейдов для <span class="text-white font-semibold">200</span> дизайнеров</span>
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <span class="list-marker flex-shrink-0">→</span>
+                                        <span>МТС Школа дизайна: <span class="text-white font-semibold">60%</span> трудоустройство</span>
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <span class="list-marker flex-shrink-0">→</span>
+                                        <span>Организатор <span class="text-white font-semibold">MTS Design Conference</span></span>
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <span class="list-marker flex-shrink-0">→</span>
+                                        <span>Период трансформации в экосистему</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- EDUCATION & SKILLS -->
+        <div id="skills" class="grid md:grid-cols-2 gap-8 sm:gap-10 md:gap-12 mb-20 sm:mb-24 md:mb-32">
+            <!-- Education Section -->
+            <section>
+                <h2 class="text-xs font-semibold text-gray-500 tracking-wider uppercase mb-6 sm:mb-8">Образование и экспертиза</h2>
+                
+                <div class="space-y-4 sm:space-y-6">
+                    <div class="glass-effect rounded-lg sm:rounded-xl p-4 sm:p-6 border border-gray-800 transition-all duration-300">
+                        <h3 class="text-base sm:text-lg font-semibold text-white mb-1.5 sm:mb-2">МИСиС</h3>
+                        <p class="text-xs sm:text-sm text-gray-400">Инженер микроэлектроники, 2011</p>
+                    </div>
+
+                    <div class="glass-effect rounded-lg sm:rounded-xl p-4 sm:p-6 border border-gray-800 transition-all duration-300">
+                        <h3 class="text-base sm:text-lg font-semibold text-white mb-2 sm:mb-3">Преподавание и спикерство</h3>
+                        <div class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-gray-400 leading-relaxed">
+                            <p><span class="text-white font-medium">ВШЭ:</span> Лекции по AI в дизайне</p>
+                            <p><span class="text-white font-medium">МТС Школа дизайна:</span> Основатель и преподаватель</p>
+                            <p><span class="text-white font-medium">Конференции:</span> VK Простор, ПромТехДизайн, Дизайн Выходные, 404 Fest (30+ выступлений)</p>
+                            <p><span class="text-white font-medium">Судья и эксперт:</span> Премия AIDA, ArtMasters</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-effect rounded-lg sm:rounded-xl p-4 sm:p-6 border border-gray-800 transition-all duration-300">
+                        <h3 class="text-base sm:text-lg font-semibold text-white mb-2 sm:mb-3">Профильное обучение</h3>
+                        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                            Jobs To Be Done • Управление проектами (Бюро Горбунова) • Design Thinking (Wonderlab) • Газпром нефть — digital-тренер (2023)
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Skills Section -->
+            <section>
+                <h2 class="text-xs font-semibold text-gray-500 tracking-wider uppercase mb-6 sm:mb-8">Компетенции</h2>
+                
+                <div class="space-y-4 sm:space-y-6">
+                    <div class="glass-effect rounded-lg sm:rounded-xl p-4 sm:p-6 border border-gray-800 transition-all duration-300">
+                        <h3 class="text-base sm:text-lg font-semibold text-white mb-1.5 sm:mb-2">Управление</h3>
+                        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                            Команды до 100+ человек, кросс-функциональное взаимодействие, найм и развитие, системы грейдов, retention 95%
+                        </p>
+                    </div>
+
+                    <div class="glass-effect rounded-lg sm:rounded-xl p-4 sm:p-6 border border-gray-800 transition-all duration-300">
+                        <h3 class="text-base sm:text-lg font-semibold text-white mb-1.5 sm:mb-2">Процессы</h3>
+                        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                            Design Thinking, Jobs to be Done, Agile, Design Systems, AI-трансформация, data-driven подход
+                        </p>
+                    </div>
+
+                    <div class="glass-effect rounded-lg sm:rounded-xl p-4 sm:p-6 border border-gray-800 transition-all duration-300">
+                        <h3 class="text-base sm:text-lg font-semibold text-white mb-1.5 sm:mb-2">Дизайн</h3>
+                        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                            UX/UI, Product Design, UX Research, визуальная стратегия для b2c/b2b, web/iOS/Android/voice
+                        </p>
+                    </div>
+
+                    <div class="glass-effect rounded-lg sm:rounded-xl p-4 sm:p-6 border border-gray-800 transition-all duration-300">
+                        <h3 class="text-base sm:text-lg font-semibold text-white mb-1.5 sm:mb-2">Технологии</h3>
+                        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                            Figma, React (design systems), AI-инструменты (Midjourney, ChatGPT, Stable Diffusion), аналитика
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="bg-dark-900 min-h-screen flex items-center justify-center py-16 sm:py-20 md:py-24 px-4 sm:px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-6 sm:mb-8">Свяжитесь со мной </h2>
+                <p class="text-base sm:text-lg md:text-xl text-gray-300 mb-8 sm:mb-12 leading-relaxed">
+                    Если вам интересно обсудить возможности сотрудничества, напишите мне на <a href="mailto:egor.outhead@gmail.com" class="hover-button-link text-white transition-colors underline">
+                        <span class="bg"></span>
+                        <span>egor.outhead@gmail.com</span>
+                    </a> или запланируйте встречу в календаре
+                </p>
+                
+                <!-- Cal.com Widget -->
+                <div class="w-full cal-embed-container">
+                    <iframe 
+                        src="https://cal.com/egor-outhead?embed=true&hideEventTypeDetails=true" 
+                        style="width: 100%; height: 100%; border: none; background: #0a0e17; display: block; overflow: hidden; padding: 0; margin: 0;"
+                        title="Book a meeting with Егор Шугаев"
+                        loading="lazy"
+                        id="cal-embed"
+                        allow="camera; microphone; geolocation"
+                        allowfullscreen
+                        scrolling="no"
+                        frameborder="0"
+                    ></iframe>
+                </div>
+                
+                <!-- Cal.com Embed Script -->
+                <script type="text/javascript">
+                    (function() {
+                        // Ждем загрузки DOM
+                        if (document.readyState === 'loading') {
+                            document.addEventListener('DOMContentLoaded', initCal);
+                        } else {
+                            initCal();
+                        }
+                        
+                        function initCal() {
+                            (function (C, A, L) { 
+                                let p = function (a, ar) { 
+                                    a.q.push(ar); 
+                                }; 
+                                let d = C.document; 
+                                C.Cal = C.Cal || function () { 
+                                    let cal = C.Cal; 
+                                    let ar = arguments; 
+                                    if (!cal.loaded) { 
+                                        cal.ns = {}; 
+                                        cal.q = cal.q || []; 
+                                        d.head.appendChild(d.createElement("script")).src = A; 
+                                        cal.loaded = true; 
+                                    } 
+                                    if (ar[0] === L) { 
+                                        const api = function () { 
+                                            p(api, arguments); 
+                                        }; 
+                                        const namespace = ar[1]; 
+                                        api.q = api.q || []; 
+                                        typeof namespace === "string" ? (cal.ns[namespace] = api) && p(api, ar) : p(cal, ar); 
+                                        return; 
+                                    } 
+                                    p(cal, ar); 
+                                }; 
+                            })(window, "https://cal.com/embed.js", "init");
+                            
+                            // Инициализация после небольшой задержки для загрузки iframe
+                            setTimeout(function() {
+                                if (typeof Cal !== 'undefined') {
+                                    Cal("init", "cal-embed", {
+                                        origin: "https://cal.com"
+                                    });
+                                }
+                                
+                                // Попытка отключить скролл внутри iframe
+                                const iframe = document.getElementById('cal-embed');
+                                if (iframe) {
+                                    iframe.setAttribute('scrolling', 'no');
+                                    iframe.style.overflow = 'hidden';
+                                    
+                                    // Если iframe загружен, пытаемся отключить скролл и убрать отступы внутри него
+                                    iframe.onload = function() {
+                                        try {
+                                            const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+                                            if (iframeDoc && iframeDoc.body) {
+                                                iframeDoc.body.style.overflow = 'hidden';
+                                                iframeDoc.body.style.margin = '0';
+                                                iframeDoc.body.style.padding = '0';
+                                                iframeDoc.documentElement.style.overflow = 'hidden';
+                                                iframeDoc.documentElement.style.margin = '0';
+                                                iframeDoc.documentElement.style.padding = '0';
+                                                
+                                                // Попытка убрать отступы у элементов внутри
+                                                const style = iframeDoc.createElement('style');
+                                                style.textContent = `
+                                                    body { margin: 0 !important; padding: 0 !important; }
+                                                    html { margin: 0 !important; padding: 0 !important; }
+                                                    * { margin-top: 0 !important; padding-top: 0 !important; }
+                                                `;
+                                                iframeDoc.head.appendChild(style);
+                                            }
+                                        } catch (e) {
+                                            // Cross-origin ограничение - не можем изменить стили внутри iframe
+                                        }
+                                    };
+                                }
+                            }, 500);
+                        }
+                    })();
+                </script>
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="max-w-6xl mx-auto px-4 sm:px-6 pb-8 sm:pb-12 text-center">
+        <div class="border-t border-gray-800/50 pt-6 sm:pt-8">
+            <p class="text-xs sm:text-sm text-gray-500">
+                Егор Шугаев · Head of Design · 2025
+            </p>
+        </div>
+    </footer>
+
+    <!-- Theme Toggle Script -->
+    <script>
+        (function() {
+            // Initialize theme immediately to prevent flash
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            
+            // Wait for DOM to be ready
+            document.addEventListener('DOMContentLoaded', function() {
+                const themeToggle = document.getElementById('theme-toggle');
+                const html = document.documentElement;
+                
+                // Update icon visibility based on theme
+                function updateIcon() {
+                    if (!themeToggle) return;
+                    
+                    const isLight = html.getAttribute('data-theme') === 'light';
+                    const sunIcon = themeToggle.querySelector('.sun-icon');
+                    const moonIcon = themeToggle.querySelector('.moon-icon');
+                    
+                    if (isLight) {
+                        if (sunIcon) sunIcon.style.display = 'none';
+                        if (moonIcon) moonIcon.style.display = 'block';
+                    } else {
+                        if (sunIcon) sunIcon.style.display = 'block';
+                        if (moonIcon) moonIcon.style.display = 'none';
+                    }
+                }
+                
+                // Toggle theme
+                function toggleTheme() {
+                    const currentTheme = html.getAttribute('data-theme');
+                    const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+                    
+                    html.setAttribute('data-theme', newTheme);
+                    localStorage.setItem('theme', newTheme);
+                    updateIcon();
+                }
+                
+                // Initialize icon on load
+                updateIcon();
+                
+                // Add click event
+                if (themeToggle) {
+                    themeToggle.addEventListener('click', toggleTheme);
+                    
+                    // Support keyboard navigation
+                    themeToggle.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            toggleTheme();
+                        }
+                    });
+                }
+            });
+        })();
+    </script>
+
+    <!-- Premium Interaction Scripts -->
+    <script>
+        // Hover Button Animation
+        class HoverButton {
+            constructor(element) {
+                this.hovered = false;
+                this.animatingHover = false;
+                this.forceOut = false;
+                this.timing = 0.65;
+                this.el = element;
+                this.bg = this.el.querySelector(".bg");
+                if (!this.bg) return;
+                
+                // Устанавливаем начальное состояние фона
+                if (typeof TweenMax !== 'undefined') {
+                    TweenMax.set(this.bg, {x: "-112%"});
+                } else {
+                    this.bg.style.transform = 'translateX(-112%) skew(-10deg)';
+                }
+                
+                this.el.addEventListener("mouseenter", this.onMouseEnter.bind(this));
+                this.el.addEventListener("mouseleave", this.onMouseLeave.bind(this));
+            }
+
+            onMouseEnter = () => {
+                this.hoverInAnim();
+            };
+
+            hoverInAnim = () => {
+                if (!this.hovered && this.bg) {
+                    this.hovered = true;
+                    this.animatingHover = true;
+                    this.forceOut = false;
+                    
+                    const isLink = this.el.classList.contains('hover-button-link');
+                    
+                    // Добавляем класс для CSS стилей
+                    this.el.classList.add('is-hovered');
+                    
+                    if (typeof TweenMax !== 'undefined') {
+                        TweenMax.fromTo(
+                            this.bg,
+                            this.timing,
+                            {x: "-112%"},
+                            {
+                                x: "-12%",
+                                ease: typeof Power3 !== 'undefined' ? Power3.easeOut : undefined,
+                                onComplete: () => {
+                                    this.animatingHover = false;
+                                    if (this.forceOut) {
+                                        this.forceOut = false;
+                                        this.hoverOutAnim();
+                                    }
+                                }
+                            }
+                        );
+                    } else {
+                        // Fallback without GSAP
+                        this.bg.style.transition = `transform ${this.timing}s ease-out`;
+                        this.bg.style.transform = 'translateX(-12%) skew(-10deg)';
+                        setTimeout(() => {
+                            this.animatingHover = false;
+                            if (this.forceOut) {
+                                this.forceOut = false;
+                                this.hoverOutAnim();
+                            }
+                        }, this.timing * 1000);
+                    }
+                }
+            };
+
+            onMouseLeave = () => {
+                if (!this.animatingHover) {
+                    this.hoverOutAnim();
+                } else {
+                    this.forceOut = true;
+                }
+            };
+
+            hoverOutAnim = () => {
+                this.hovered = false;
+                if (!this.bg) return;
+                
+                const isLink = this.el.classList.contains('hover-button-link');
+                
+                // Убираем класс для CSS стилей
+                this.el.classList.remove('is-hovered');
+                
+                if (typeof TweenMax !== 'undefined') {
+                    TweenMax.to(this.bg, this.timing, {
+                        x: "100%",
+                        ease: typeof Power3 !== 'undefined' ? Power3.easeOut : undefined,
+                        onComplete: () => {}
+                    });
+                } else {
+                    // Fallback without GSAP
+                    this.bg.style.transition = `transform ${this.timing}s ease-out`;
+                    this.bg.style.transform = 'translateX(100%) skew(-10deg)';
+                }
+            };
+        }
+
+        // Initialize hover buttons
+        document.addEventListener('DOMContentLoaded', () => {
+            const hoverButtons = document.querySelectorAll('.hover-button, .hover-button-link, .hover-button-text');
+            hoverButtons.forEach(button => {
+                new HoverButton(button);
+            });
+        });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // ===== 1. INTERSECTION OBSERVER for Stagger Animations =====
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -80px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all glass-effect elements with stagger
+            const elements = document.querySelectorAll('.glass-effect, .border-gradient');
+            elements.forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = `opacity 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) ${index * 0.08}s, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) ${index * 0.08}s`;
+                observer.observe(el);
+            });
+            
+            // ===== 2. COUNTER ANIMATION for Numbers =====
+            const animateCounter = (element, target, duration = 2000) => {
+                const isPercentage = target.includes('%');
+                const isNegative = target.includes('−') || target.includes('-');
+                const targetNum = parseFloat(target.replace(/[^0-9.]/g, ''));
+                const start = 0;
+                const increment = targetNum / (duration / 16);
+                let current = start;
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= targetNum) {
+                        current = targetNum;
+                        clearInterval(timer);
+                    }
+                    
+                    let displayValue = Math.floor(current);
+                    if (target.includes('+')) displayValue = '+' + displayValue;
+                    if (isNegative) displayValue = '−' + displayValue;
+                    if (isPercentage) displayValue += '%';
+                    
+                    element.textContent = displayValue;
+                }, 16);
+            };
+            
+            // Trigger counter animations on scroll
+            const counterObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !entry.target.dataset.animated) {
+                        entry.target.dataset.animated = 'true';
+                        const originalText = entry.target.textContent.trim();
+                        animateCounter(entry.target, originalText);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            // Observe display numbers in hero
+            document.querySelectorAll('.display-hero').forEach(el => {
+                counterObserver.observe(el);
+            });
+            
+            // ===== 3. MAGNETIC EFFECT for Links =====
+            const magneticElements = document.querySelectorAll('.magnetic');
+            
+            magneticElements.forEach(el => {
+                el.addEventListener('mouseenter', function(e) {
+                    this.style.transform = 'scale(1.05)';
+                });
+                
+                el.addEventListener('mouseleave', function(e) {
+                    this.style.transform = 'scale(1)';
+                });
+                
+                el.addEventListener('mousemove', function(e) {
+                    const rect = this.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    
+                    this.style.transform = `translate(${x * 0.1}px, ${y * 0.1}px) scale(1.05)`;
+                });
+            });
+            
+            // ===== 4. BORDER GRADIENT HOVER Effect =====
+            const borderGradientElements = document.querySelectorAll('.border-gradient');
+            
+            borderGradientElements.forEach(el => {
+                el.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-4px)';
+                });
+                
+                el.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // ===== 5. SMOOTH SCROLL for Anchors =====
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ 
+                            behavior: 'smooth', 
+                            block: 'start' 
+                        });
+                    }
+                });
+            });
+            
+            // ===== 6. PARALLAX EFFECT on Hero Background =====
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                const heroSection = document.querySelector('section');
+                
+                if (heroSection && scrolled < window.innerHeight) {
+                    const glowElements = heroSection.querySelectorAll('[class*="blur-3xl"]');
+                    glowElements.forEach((glow, index) => {
+                        const speed = 0.3 + (index * 0.1);
+                        glow.style.transform = `translateY(${scrolled * speed}px)`;
+                    });
+                }
+            });
+            
+            // ===== 7. STAGGER ANIMATION for Lists =====
+            const listObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const listItems = entry.target.querySelectorAll('li');
+                        listItems.forEach((item, index) => {
+                            setTimeout(() => {
+                                item.style.opacity = '1';
+                                item.style.transform = 'translateX(0)';
+                            }, index * 50);
+                        });
+                    }
+                });
+            }, { threshold: 0.2 });
+            
+            document.querySelectorAll('ul').forEach(ul => {
+                const items = ul.querySelectorAll('li');
+                items.forEach(item => {
+                    item.style.opacity = '0';
+                    item.style.transform = 'translateX(-10px)';
+                    item.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                });
+                listObserver.observe(ul);
+            });
+            
+            // ===== 8. HIDE FOOTER ON SCROLL =====
+            const footerStatus = document.getElementById('footer-status');
+            const footerLocation = document.getElementById('footer-location');
+            let lastScrollTop = 0;
+            
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                
+                if (scrollTop > 100) {
+                    footerStatus.style.opacity = '0';
+                    footerLocation.style.opacity = '0';
+                } else {
+                    footerStatus.style.opacity = '1';
+                    footerLocation.style.opacity = '1';
+                }
+                
+                lastScrollTop = scrollTop;
+            });
+            
+        });
+    </script>
+</body>
+</html>
